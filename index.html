@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>五十度灰视频直播 Demo</title>
+</head>
+<body>
+  <h1>五十度灰视频直播 SDK Demo</h1>
+
+  <input id="room" placeholder="Room ID">
+  <input id="user" placeholder="Username">
+  <button onclick="join()">Join</button>
+
+  <br><br>
+
+  <input id="msg" placeholder="Message">
+  <button onclick="send()">Send</button>
+
+  <script src="../sdk/fifty-live-sdk.js"></script>
+  <script>
+    const sdk = new FiftyLiveSDK({
+      serverUrl: "ws://localhost:9700"
+    });
+
+    sdk.connect();
+
+    function join() {
+      sdk.joinRoom(
+        document.getElementById("room").value,
+        document.getElementById("user").value
+      );
+    }
+
+    function send() {
+      sdk.sendMessage(
+        document.getElementById("msg").value
+      );
+    }
+  </script>
+</body>
+</html>
